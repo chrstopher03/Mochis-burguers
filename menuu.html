@@ -1093,6 +1093,24 @@ button:focus-visible{
   outline-offset:4px;
 }
 
+
+
+/* DOWNLOAD MENU AS PNG */
+.download-menu-btn{
+  position:absolute; left:25px; top:50%; transform:translateY(-50%);
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 16px; border:1px solid rgba(255,183,3,.35);
+  border-radius:50px; background:linear-gradient(135deg,#ff8a00,#ff6200);
+  color:#fff; font-size:10px; font-weight:800; letter-spacing:1px;
+  cursor:pointer; box-shadow:0 5px 20px rgba(255,100,0,.2); transition:.25s ease;
+}
+.download-menu-btn:hover{box-shadow:0 8px 25px rgba(255,100,0,.4);filter:brightness(1.1)}
+.download-menu-btn:disabled{opacity:.65;cursor:wait}
+@media(max-width:760px){
+ .download-menu-btn{left:10px;padding:9px 11px;font-size:8px;gap:5px}
+ .menu-header{height:70px}
+}
+
 </style>
 </head>
 
@@ -1149,6 +1167,10 @@ button:focus-visible{
       <span class="h-white">MOCHIS</span>
       <span class="h-orange">BURGUERS</span>
     </div>
+
+    <button class="download-menu-btn" onclick="downloadMenuImage()" id="downloadBtn">
+      <span aria-hidden="true">⬇</span> DESCARGAR
+    </button>
 
     <button
       class="close-button"
@@ -1542,7 +1564,43 @@ button:focus-visible{
 </div>
 
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+
+async function downloadMenuImage(){
+  const button=document.getElementById("downloadBtn");
+  const book=document.querySelector(".book");
+  if(!book)return;
+  const original=button.innerHTML;
+  button.disabled=true;button.innerHTML="GENERANDO...";
+  let cloneWrap=null;
+  try{
+    if(typeof html2canvas==="undefined") throw new Error("El generador no está disponible.");
+    try{await document.fonts.ready;}catch(e){}
+    cloneWrap=document.createElement("div");
+    cloneWrap.style.cssText="position:fixed;left:0;top:0;width:100%;z-index:999999;background:#080808;opacity:1;pointer-events:none;";
+    const clone=book.cloneNode(true);
+    cloneWrap.appendChild(clone);document.body.appendChild(cloneWrap);
+    clone.style.cssText+=";transform:none!important;animation:none!important;transition:none!important;opacity:1!important;filter:none!important;width:100%!important;max-width:1280px!important;margin:0!important;";
+    clone.querySelectorAll("button").forEach(b=>b.remove());
+    clone.querySelectorAll("*").forEach(el=>{el.style.animation="none";el.style.transition="none";el.style.transform="none";});
+    clone.querySelectorAll("img").forEach(img=>{img.loading="eager";img.style.opacity="1";img.style.visibility="visible";});
+    const imgs=[...clone.querySelectorAll("img")];
+    await Promise.all(imgs.map(img=>img.complete&&img.naturalWidth>0?Promise.resolve():new Promise(resolve=>{
+      let settled=false;const finish=()=>{if(!settled){settled=true;resolve();}};
+      img.addEventListener("load",finish,{once:true});img.addEventListener("error",finish,{once:true});setTimeout(finish,10000);
+    })));
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const canvas=await html2canvas(clone,{scale:2,backgroundColor:"#080808",useCORS:true,allowTaint:false,
+      logging:false,imageTimeout:15000,scrollX:0,scrollY:0,width:clone.scrollWidth,height:clone.scrollHeight,
+      onclone:doc=>{doc.querySelectorAll("*").forEach(el=>{el.style.animation="none";el.style.transition="none";});}
+    });
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+    if(!blob)throw new Error("No se pudo crear el archivo PNG");
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Mochis-Burgers-Menu.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }catch(err){console.error("Exportación del menú:",err);alert("No se pudo exportar. Comprueba que las imágenes estén cargadas y vuelve a intentarlo. Si estás en Netlify, sube las imágenes junto con el HTML.");}
+  finally{if(cloneWrap)cloneWrap.remove();button.disabled=false;button.innerHTML=original;}
+}
 
 function openMenu(){
 
