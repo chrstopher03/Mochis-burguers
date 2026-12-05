@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mochis Burguers Somoto | Hamburguesas</title>
 <meta name="description" content="Mochis Burguers Somoto. Hamburguesas hechas al momento, ingredientes frescos y sabor brutal.">
-<meta name="theme-color" content="#080807"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080807"><link rel="manifest" href="./manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mochis">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -143,6 +143,8 @@ const installHelp=document.getElementById("installHelp");
 const installHelpText=document.getElementById("installHelpText");
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 function showInstallButton(){if(installBtn&&!isStandalone())installBtn.style.display="inline-flex";}
+// Mostrar siempre un botón visible; el navegador ofrece el prompt si está disponible.
+window.addEventListener("DOMContentLoaded",()=>{if(!isStandalone())showInstallButton();});
 function closeInstallHelp(){installHelp.classList.remove("open");}
 function showInstallHelp(){
   const ua=navigator.userAgent;
@@ -177,6 +179,6 @@ if(isStandalone()){
 }
 document.getElementById("welcomeContinue").addEventListener("click",()=>document.getElementById("appWelcome").classList.remove("open"));
 if("serviceWorker"in navigator){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("No se pudo registrar el service worker:",err)));
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(err=>console.warn("No se pudo registrar el service worker:",err)));
 }
 </script></body></html>

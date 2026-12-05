@@ -1,78 +1,19 @@
-const CACHE_NAME = "mochis-pwa-v3"; // 👈 cambia versión siempre al actualizar
-
-const urlsToCache = [
-  "/",
-  "/index.html",
-  "/manifest.json",
-  "/menu.html",
-  "/pedidos.html",
-  "/promos.html",
-  "/logo.jpeg",
-  "/1.jpeg",
-  "/3.jpeg",
-  "/4.jpeg",
-  "/5.jpeg",
-  "/6.jpeg"
-];
-
-// =========================
-// INSTALL
-// =========================
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(urlsToCache);
-    })
-  );
-
-  self.skipWaiting();
+const CACHE_NAME = "mochis-pwa-v4";
+const BASE = self.registration.scope;
+const urlsToCache = ["./", "./index.html", "./manifest.json", "./service-worker.js", "./mochis-icon-192.png", "./mochis-icon-512.png", "./menu.html", "./pedidos.html", "./promos.html", "./logo.jpeg", "./1.jpeg", "./3.jpeg", "./4.jpeg", "./5.jpeg", "./6.jpeg"];
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
+    // No fallar la instalación completa si una página opcional aún no está subida.
+    await Promise.all(urlsToCache.map(url => cache.add(new URL(url, BASE).href).catch(() => null)));
+  }).then(() => self.skipWaiting()));
 });
-
-// =========================
-// ACTIVATE
-// =========================
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
-        })
-      );
-    })
-  );
-
-  self.clients.claim();
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-
-// =========================
-// SKIP WAITING MESSAGE
-// =========================
-self.addEventListener("message", (event) => {
-  if (event.data?.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
-// =========================
-// FETCH (CACHE + UPDATE FIX)
-// =========================
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        // actualizar cache en segundo plano
-        return caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, networkResponse.clone());
-          return networkResponse;
-        });
-      })
-      .catch(() => {
-        return caches.match(event.request).then((cached) => {
-          return cached || caches.match("/index.html");
-        });
-      })
-  );
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  event.respondWith(fetch(event.request).then(response => {
+    if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
+    return response;
+  }).catch(() => caches.match(event.request).then(cached => cached || caches.match(new URL("./index.html", BASE).href))));
 });
