@@ -1,4 +1,4 @@
-const CACHE_NAME = "mochis-pwa-v4";
+const CACHE_NAME = "mochis-pwa-v5";
 const BASE = self.registration.scope;
 const urlsToCache = ["./", "./index.html", "./manifest.json", "./service-worker.js", "./mochis-icon-192.png", "./mochis-icon-512.png", "./menu.html", "./pedidos.html", "./promos.html", "./logo.jpeg", "./1.jpeg", "./3.jpeg", "./4.jpeg", "./5.jpeg", "./6.jpeg"];
 self.addEventListener("install", event => {
