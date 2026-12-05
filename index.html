@@ -73,6 +73,34 @@ h1 span{background:linear-gradient(90deg,#ff6500,#ffad3e 65%,#ffd37d);-webkit-ba
 @media(max-width:900px){.reason-grid{grid-template-columns:1fr 1fr}.steps-wrap{grid-template-columns:1fr}}
 @media(max-width:620px){.marquee-track{gap:28px;padding:12px 0}.marquee-item{font-size:11px}.why{padding:72px 15px}.why-head{margin-bottom:28px}.why-head p{font-size:11px}.reason-grid{grid-template-columns:1fr;gap:10px}.reason{padding:23px}.reason-icon{margin-bottom:16px}.reason h3{font-size:23px}.steps{padding:0 15px 72px}.steps-card,.hours-card{padding:25px 21px;border-radius:23px}.steps-card h2,.hours-card h2{font-size:33px}.step strong{font-size:17px}.final-cta{padding:0 15px 85px}.cta-box{padding:50px 20px;border-radius:25px}.cta-box p{font-size:11px}}
 
+
+/* INSTALACION PWA PREMIUM + BIENVENIDA */
+.install{
+  display:none;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:13px 19px;border:1px solid rgba(255,190,91,.45);
+  border-radius:16px;background:linear-gradient(135deg,#ffc45f 0%,#ff7900 58%,#f45b00 100%);
+  color:#170d05;font-size:12px;font-weight:900;letter-spacing:.65px;
+  box-shadow:0 12px 35px rgba(255,105,0,.28),inset 0 1px rgba(255,255,255,.55);
+  cursor:pointer;transition:transform .22s,box-shadow .22s;
+  animation:installPulse 2.8s ease-in-out infinite;
+}
+.install:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(255,105,0,.38)}
+.install:active{transform:scale(.97)}
+.install i{font-size:16px}
+@keyframes installPulse{0%,100%{box-shadow:0 12px 35px rgba(255,105,0,.22),inset 0 1px rgba(255,255,255,.55)}50%{box-shadow:0 12px 42px rgba(255,105,0,.42),0 0 0 5px rgba(255,125,0,.06),inset 0 1px rgba(255,255,255,.55)}}
+.install-help,.app-welcome{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.78);backdrop-filter:blur(16px)}
+.install-help.open,.app-welcome.open{display:flex}
+.install-dialog,.welcome-dialog{width:min(440px,100%);padding:30px;border:1px solid rgba(255,185,75,.24);border-radius:28px;background:linear-gradient(145deg,#1b1712,#090908);box-shadow:0 30px 100px rgba(0,0,0,.65);text-align:center;animation:rise .35s both}
+.install-dialog .show-icon,.welcome-dialog .show-icon{margin:0 auto 20px}
+.install-dialog h3,.welcome-dialog h2{font-family:Oswald,sans-serif;font-size:34px;line-height:1;text-transform:uppercase}
+.install-dialog p,.welcome-dialog p{margin:14px 0 22px;color:#aaa198;font-size:13px;line-height:1.75}
+.install-dialog .primary,.welcome-dialog .primary{width:100%}
+.install-close{display:block;margin:15px auto 0;border:0;background:transparent;color:#898078;font-size:12px;padding:8px}
+.welcome-dialog .brand-welcome{font-family:Oswald,sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;margin-bottom:25px}
+.welcome-dialog .brand-welcome b{color:var(--orange)}
+@media(max-width:620px){.install{left:12px;right:12px;bottom:78px}.install-dialog,.welcome-dialog{padding:25px 21px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.install{animation:none}}
+
 </style></head><body>
 <header class="topbar"><div class="topbar-inner"><div class="brand">🍔 <b>Mochis</b> Burguers</div><div class="status" id="status"><span class="status-dot"></span><strong id="statusText">CERRADO</strong><small>Vie–Dom · 5:30–10:30 PM</small></div></div></header>
 <main>
@@ -84,11 +112,71 @@ h1 span{background:linear-gradient(90deg,#ff6500,#ffad3e 65%,#ffd37d);-webkit-ba
 <section class="final-cta"><div class="cta-box"><div class="label">El siguiente paso es fácil</div><h2>¿Ya se te <span>antojaron?</span></h2><p>Entrá al menú, elegí tus favoritos y armá tu pedido. El sabor brutal está a un toque.</p><a class="primary" href="menu.html">ABRIR MENÚ <i class="fa-solid fa-arrow-right"></i></a></div></section></main>
 <footer class="footer"><div class="social"><a href="https://www.facebook.com/TU_USUARIO" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a><a href="https://www.instagram.com/m0ch1s_26?stkn=MTZoOWY1Nm5iaHd5Mg==" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a><a href="https://www.tiktok.com/@TU_USUARIO" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a><a href="https://wa.me/50583606001" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a></div><div class="copy">© 2026 <b>Mochis Burguers</b> · Somoto, Nicaragua</div></footer>
 <nav class="bottom-nav" aria-label="Navegación principal"><button class="nav-item active" onclick="location.href='index.html'"><i class="fa-solid fa-house"></i><span>Inicio</span></button><button class="nav-item" onclick="location.href='menu.html'"><i class="fa-solid fa-burger"></i><span>Menú</span></button><button class="nav-item" onclick="location.href='pedidos.html'"><span class="icon"><i class="fa-solid fa-box"></i><b class="badge-count" id="cartCount">0</b></span><span>Pedidos</span></button><button class="nav-item" onclick="location.href='promos.html'"><i class="fa-solid fa-tags"></i><span>Promos</span></button></nav>
-<button class="install" id="installBtn">📲 Instalar App</button>
+<button class="install" id="installBtn" type="button" aria-label="Instalar Mochis Burguers como aplicación"><i class="fa-solid fa-download"></i> INSTALAR APP</button>
+<div class="install-help" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+  <div class="install-dialog">
+    <div class="show-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+    <h3 id="installHelpTitle">Instalá Mochis</h3>
+    <p id="installHelpText">Agregá Mochis Burguers a tu dispositivo para abrirlo como una aplicación, sin buscar la página cada vez.</p>
+    <button class="primary" id="installHelpAction" type="button">Entendido <i class="fa-solid fa-check"></i></button>
+    <button class="install-close" id="installHelpClose" type="button">Ahora no</button>
+  </div>
+</div>
+<div class="app-welcome" id="appWelcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-dialog">
+    <div class="brand-welcome">🍔 <b>Mochis</b> Burguers</div>
+    <div class="show-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+    <h2 id="welcomeTitle">¡Qué bueno verte!</h2>
+    <p>Tu experiencia Mochis está lista. Descubrí el menú, armá tu pedido y disfrutá el sabor brutal.</p>
+    <button class="primary" id="welcomeContinue" type="button">Entrar a Mochis <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
 <script>
 const CART_KEY="carrito";
 function updateCount(){const cart=JSON.parse(localStorage.getItem(CART_KEY)||"[]"),total=cart.reduce((s,p)=>s+(Number(p.qty)||1),0),badge=document.getElementById("cartCount");if(badge){badge.textContent=total;badge.style.display=total?"grid":"none"}}
 function actualizarHorario(){const status=document.getElementById("status"),text=document.getElementById("statusText");if(!status||!text)return;const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Managua",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),d={};parts.forEach(x=>d[x.type]=x.value);const mins=Number(d.hour)*60+Number(d.minute),open=["Fri","Sat","Sun"].includes(d.weekday)&&mins>=1050&&mins<1350;status.classList.toggle("open",open);text.textContent=open?"ABIERTO":"CERRADO"}
 actualizarHorario();setInterval(actualizarHorario,60000);updateCount();
-let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("installBtn");if(b)b.style.display="block"});document.getElementById("installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").style.display="none"});window.addEventListener("appinstalled",()=>{document.getElementById("installBtn").style.display="none"});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));
+let deferredPrompt;
+const installBtn=document.getElementById("installBtn");
+const installHelp=document.getElementById("installHelp");
+const installHelpText=document.getElementById("installHelpText");
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+function showInstallButton(){if(installBtn&&!isStandalone())installBtn.style.display="inline-flex";}
+function closeInstallHelp(){installHelp.classList.remove("open");}
+function showInstallHelp(){
+  const ua=navigator.userAgent;
+  let msg="En el menú de tu navegador elegí «Instalar aplicación» o «Añadir a pantalla de inicio».";
+  if(/iPhone|iPad|iPod/i.test(ua)) msg="En Safari, toca el botón Compartir (□↑) y seleccioná «Añadir a pantalla de inicio». Luego toca «Añadir».";
+  else if(/Android/i.test(ua)) msg="En Chrome, toca ⋮ en la esquina superior y elegí «Instalar aplicación» o «Añadir a pantalla de inicio».";
+  else if(/Edg/i.test(ua)) msg="En Edge, abre ⋯ → «Aplicaciones» → «Instalar este sitio como una aplicación».";
+  else if(/Chrome/i.test(ua)) msg="En Chrome, buscá el icono de instalar en la barra de direcciones o abre ⋮ → «Instalar Mochis Burguers».";
+  installHelpText.textContent=msg;
+  installHelp.classList.add("open");
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;showInstallButton();});
+installBtn.addEventListener("click",async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice.outcome==="accepted")installBtn.style.display="none";
+    else showInstallHelp();
+  }else showInstallHelp();
+});
+document.getElementById("installHelpClose").addEventListener("click",closeInstallHelp);
+document.getElementById("installHelpAction").addEventListener("click",closeInstallHelp);
+installHelp.addEventListener("click",e=>{if(e.target===installHelp)closeInstallHelp();});
+window.addEventListener("appinstalled",()=>{installBtn.style.display="none";deferredPrompt=null;});
+if(isStandalone()){
+  installBtn.style.display="none";
+  if(!sessionStorage.getItem("mochisWelcomeShown")){
+    document.getElementById("appWelcome").classList.add("open");
+    sessionStorage.setItem("mochisWelcomeShown","1");
+  }
+}
+document.getElementById("welcomeContinue").addEventListener("click",()=>document.getElementById("appWelcome").classList.remove("open"));
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("No se pudo registrar el service worker:",err)));
+}
 </script></body></html>

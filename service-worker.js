@@ -1,8 +1,9 @@
-const CACHE_NAME = "burger-house-v1"; // 👈 cambia versión siempre al actualizar
+const CACHE_NAME = "mochis-pwa-v3"; // 👈 cambia versión siempre al actualizar
 
 const urlsToCache = [
   "/",
   "/index.html",
+  "/manifest.json",
   "/menu.html",
   "/pedidos.html",
   "/promos.html",
